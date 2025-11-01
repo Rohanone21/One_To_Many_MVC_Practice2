@@ -1,0 +1,9 @@
+﻿@model One_To_Many_MVC_Practice2.Models.Department
+<h2>@Model.DepartmentName Department</h2>
+<h4>Employees:</h4>
+<ul>
+    @foreach (var e in Model.Employees)
+    {
+        <li>@e.Name (@e.Branch) - ₹@e.Salary</li>
+    }
+</ul>

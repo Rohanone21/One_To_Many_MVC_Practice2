@@ -1,0 +1,40 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewBag.Title = "Departments with More Than One Employee";
+}
+
+<h2>Departments with More Than One Employee</h2>
+
+@if (!Model.Any())
+{
+    <div class="alert alert-warning">No departments found with more than one employee.</div>
+}
+else
+{
+    @foreach (var dept in Model)
+    {
+        <div class="card mb-3 shadow-sm p-3">
+            <h4>@dept.DepartmentName (@dept.EmployeeCount employees)</h4>
+            <table class="table table-bordered">
+                <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Branch</th>
+                        <th>Salary</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var emp in dept.Employees)
+                    {
+                        <tr>
+                            <td>@emp.Name</td>
+                            <td>@emp.Branch</td>
+                            <td>@emp.Salary</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+}

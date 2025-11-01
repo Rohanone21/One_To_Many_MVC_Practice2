@@ -1,0 +1,32 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewBag.Title = "Employees Grouped by Department";
+}
+
+<h2>Employees Grouped by Department</h2>
+
+@foreach (var group in Model)
+{
+    <div class="card mb-3 p-3 shadow-sm">
+        <h4>@group.Department (@group.Count employees)</h4>
+        <table class="table table-bordered">
+            <thead>
+                <tr>
+                    <th>Name</th>
+                    <th>Branch</th>
+                    <th>Salary</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var emp in group.Employees)
+                {
+                    <tr>
+                        <td>@emp.Name</td>
+                        <td>@emp.Branch</td>
+                        <td>@emp.Salary</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+}

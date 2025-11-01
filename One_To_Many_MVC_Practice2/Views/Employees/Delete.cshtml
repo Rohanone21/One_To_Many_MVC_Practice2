@@ -1,0 +1,21 @@
+﻿@model One_To_Many_MVC_Practice2.Models.Employee
+
+@{
+    ViewData["Title"] = "Delete Employee";
+}
+
+<h2>Delete Employee</h2>
+
+<h4>Are you sure you want to delete this employee?</h4>
+
+<div>
+    <h5>@Model.Name</h5>
+    <p><strong>Department:</strong> @Model.Department.DepartmentName</p>
+    <p><strong>Salary:</strong> @Model.Salary</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="EmployeeId" />
+    <button type="submit" class="btn btn-danger">Delete</button> |
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+</form>

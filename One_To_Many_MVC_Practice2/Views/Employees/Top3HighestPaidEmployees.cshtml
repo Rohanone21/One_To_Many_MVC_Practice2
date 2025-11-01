@@ -1,0 +1,36 @@
+﻿@model IEnumerable<dynamic>
+@{
+    ViewBag.Title = "Top 3 Highest Paid Employees by Department";
+}
+
+<h2 class="text-center text-primary mb-4">Top 3 Highest Paid Employees by Department</h2>
+
+@foreach (var dept in Model)
+{
+    <div class="card mb-4 shadow-sm">
+        <div class="card-header bg-info text-white">
+            <h4>@dept.Name Department</h4>
+        </div>
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>Employee Name</th>
+                        <th>Branch</th>
+                        <th>Salary</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var emp in dept.TopEmployees)
+                    {
+                        <tr>
+                            <td>@emp.Name</td>
+                            <td>@emp.Branch</td>
+                            <td>@emp.Salary</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+}

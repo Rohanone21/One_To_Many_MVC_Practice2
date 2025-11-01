@@ -1,0 +1,121 @@
+﻿@model IEnumerable<One_To_Many_MVC_Practice2.Models.Employee>
+
+@{
+    ViewBag.Title = "Employees List";
+}
+
+<h2 class="text-center">Employees List</h2>
+<button class="btn btn-outline-success">
+<td>
+        <a asp-action="Create" class="btn btn-primary" style="background-color:#007bff; border:none;">
+           Create
+        </a>
+
+</td>
+</button>
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Branch</th>
+            <th>Salary</th>
+            <th>Department</th>
+            <th>Details</th>
+            <th>Edit</th>
+            <th>Delete</th>
+        </tr>
+ 
+    </thead>
+    <tbody>
+        @if (Model != null && Model.Any())
+        {
+            foreach (var emp in Model)
+            {
+                <tr>
+                    <td>@emp.Name</td>
+                    <td>@emp.Branch</td>
+                    <td>@emp.Salary</td>
+                    <td>@emp.Department?.DepartmentName</td>
+                    <td>
+                        @Html.ActionLink("Details", "Details", new { id = emp.EmployeeId }, new { @class = "btn btn-sm btn-primary" })
+                    </td>
+                    <td>
+                        @Html.ActionLink("Edit", "Edit", new { id = emp.EmployeeId }, new { @class = "btn btn-sm btn-warning" })
+                    </td>
+                    <td>
+                        @Html.ActionLink("Delete", "Delete", new { id = emp.EmployeeId }, new { @class = "btn btn-sm btn-danger" })
+                    </td>
+                </tr>
+
+           
+            }
+
+
+        }
+        else
+        {
+            <tr>
+                <td colspan="5" class="text-center text-danger">No employees found.</td>
+            </tr>
+        }
+ 
+    </tbody>
+</table>
+
+<hr />
+
+<h3>LINQ Query Results:</h3>
+<ul>
+    <li>
+        <strong>IT Department Employees:</strong>
+        @(ViewBag.ITDeptEmployees != null ? ((IEnumerable<One_To_Many_MVC_Practice2.Models.Employee>)ViewBag.ITDeptEmployees).Count() : 0)
+    </li>
+    <li>
+        <strong>High Salary Employees (&gt; 55000):</strong>
+        @(ViewBag.HighSalary != null ? ((IEnumerable<One_To_Many_MVC_Practice2.Models.Employee>)ViewBag.HighSalary).Count() : 0)
+    </li>
+</ul>
+
+<hr />
+
+<h3>Group by Department:</h3>
+<ul>
+    @if (ViewBag.GroupByDept != null)
+    {
+        foreach (var item in ViewBag.GroupByDept)
+        {
+            <li>@item.Department - @item.Count employees</li>
+        }
+    }
+    else
+    {
+        <li>No department grouping data available.</li>
+    }
+
+    <td>
+        <a asp-action="GroupByDepartment" class="btn btn-primary" style="background-color:#007bff; border:none;">
+            Group By Department
+        </a>
+       
+    </td>
+    <br />
+    <br />
+   
+    <td>
+        <a asp-action="AverageSalaryByDepartment" class="btn btn-primary" style="background-color:#007bff; border:none;">
+            Average Salary By Department
+        </a>
+      
+    </td>
+    <br />
+    <br />
+  
+    <td>
+        <a asp-action="Top3HighestPaidEmployees" class="btn btn-primary" style="background-color:#007bff; border:none;">
+             Top 3 Highest Paid Employees
+        </a>
+    </td>
+
+
+</ul>
+

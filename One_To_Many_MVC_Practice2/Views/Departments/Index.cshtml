@@ -1,0 +1,79 @@
+﻿@model IEnumerable<One_To_Many_MVC_Practice2.Models.Department>
+
+@{
+    ViewBag.Title = "Departments List";
+}
+
+<h2>Departments List</h2>
+<td>
+    <a asp-action="Create" class="btn btn-primary" style="background-color:#007bff; border:none;">
+        Create
+    </a>
+
+</td>
+<table class="table table-bordered">
+    <tr>
+        <th>Department</th>
+        <th>Employees Count</th>
+        <th>Details</th>
+        <th>Edit</th>
+        <th>Delete</th>
+    </tr>
+
+    @if (Model != null && Model.Any())
+    {
+        foreach (var dept in Model)
+        {
+            <tr>
+                <td>@dept.DepartmentName</td>
+                <td>@(dept.Employees != null ? dept.Employees.Count() : 0)</td>
+                <td>
+                    @Html.ActionLink("Details", "Details", new { id = dept.DepartmentId }, new { @class = "btn btn-sm btn-primary" })
+                </td>
+                <td>
+                    @Html.ActionLink("Edit", "Edit", new { id = dept.DepartmentId }, new { @class = "btn btn-sm btn-warning" })
+                </td>
+                <td>
+                    @Html.ActionLink("Delete", "Delete", new { id = dept.DepartmentId }, new { @class = "btn btn-sm btn-danger" })
+                </td>
+            </tr>
+        }
+    }
+
+
+    else
+    {
+        <tr>
+            <td colspan="3" class="text-center text-danger">No departments found.</td>
+        </tr>
+    }
+    <br/>
+
+  
+</table>
+
+<td>
+
+    <a asp-action="HighestPaidEmployeePerDepartment" class="btn btn-primary" style="background-color:#007bff; border:none;">
+        Highest Paid Employee Per Department
+    </a>
+
+</td>
+<br/>
+
+
+<br />
+<td>
+    <a asp-action="DepartmentsWithMoreThanOneEmployee" class="btn btn-primary" style="background-color:#007bff; border:none;">
+        Departments With More Than One Employee
+    </a>
+
+</td>
+<br />
+<br />
+<td>
+    <a asp-action="DepartmentSalarySummary" class="btn btn-primary" style="background-color:#007bff; border:none;">
+        Department Salary Summary
+    </a>
+  
+</td>
